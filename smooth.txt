@@ -1,0 +1,47 @@
+clc;
+clear;
+close all;
+
+img=imread('input.png');
+
+if size(img,3)==3
+        img=rgb2gray(img);
+end
+
+img_double=im2double(img);
+
+avgfil=fspecial("average",[3,3]);
+avgimg=imfilter(img_double,avgfil,"replicate");
+
+gaussfil=fspecial("gaussian",[5,5],1);
+gaussimg=imfilter(img_double,gaussfil,"replicate");
+
+meding=medfilt2(img_double, [3,3]);
+
+wightfilt=[1 2 1;
+           2,4,2;
+           1,2,1]/16;
+
+wightimg=imfilter(img_double,wightfilt,"replicate");
+
+figure;
+
+subplot(2,3,1);
+imshow(img);
+title("Original Image");
+
+subplot(2,3,2);
+imshow(avgimg);
+title("Average Filter");
+
+subplot(2,3,3);
+imshow(gaussimg);
+title("Gaussina Filter");
+
+subplot(2,3,4);
+imshow(meding);
+title("MEdian Filter");
+
+subplot(2,3,5);
+imshow(wightimg);
+title("Weighted Filter");

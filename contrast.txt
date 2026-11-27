@@ -1,0 +1,47 @@
+clc;
+clear;
+close all;
+
+img=imread('input.png');
+
+if size(img,3)==1
+    strected=imadjust(img);
+
+    figure;
+
+    subplot(1,2,1);
+    imshow(img);
+    title("Original Image");
+
+    subplot(1,2,2);
+    imshow(strected);
+    title("Contrast Strectched Image");
+
+else
+
+    img_double=im2double(img);
+
+    strected=zeros(size(img_double));
+
+    for i = 1:3
+        channel=img_double(:,:,i);
+
+        min_val=min(channel(:));
+        max_val=max(channel(:));
+
+        strected(:,:,i)=(channel-min_val)/(max_val-min_val);
+    end 
+
+    figure;
+
+    subplot(1,2,1);
+    imshow(img);
+    title('Original Color Image');
+
+    subplot(1,2,2);
+    imshow(strected);
+    title('Contrast Stretched Color Image');
+
+end
+
+

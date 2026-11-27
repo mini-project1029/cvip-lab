@@ -1,0 +1,38 @@
+clc;
+clear;
+close all;
+
+img=imread('input.png');
+
+gray_img=rgb2gray(img);
+resized_img=imresize(img, 0.5);
+rotated_img=imrotate(img, 45);
+complement_img=imcomplement(gray_img);
+cropped_img=imcrop(img, [50 40 200 150 ]);
+
+figure;
+
+subplot(2,3,1);
+imshow(img);
+title("Original Image");
+
+subplot(2,3,2);
+imshow(gray_img);
+title("GrayScale Image");
+
+subplot(2,3,3);
+imshow(resized_img);
+title("Resized Image");
+
+subplot(2,3,4);
+imshow(complement_img);
+title("Complement Image");
+
+subplot(2,3,5);
+imshow(rotated_img);
+title("Rotated Image");
+
+subplot(2,3,6);
+imshow(cropped_img);
+title("Cropped Image");
+

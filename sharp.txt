@@ -1,0 +1,55 @@
+clc;
+clear;
+close all;
+
+img=imread('input.png');
+
+if size(img, 3)==3
+        img=rgb2gray(img);
+end
+
+img_double=im2double(img);
+
+laplace = [0,-1,0;
+           -1,4,-1;
+           0,-1,0];
+
+laplace_img=imfilter(img_double,laplace, 'replicate');
+
+sharpened_laplace=img_double+laplace_img;
+sharpened_laplace=mat2gray(sharpened_laplace);
+
+highpass_filter = [-1 -1 -1;
+                   -1  8 -1;
+                   -1 -1 -1];
+
+highpass_image = imfilter(img_double,highpass_filter, 'replicate');
+
+sharpened_highpass = img_double + 0.5 * highpass_image;
+sharpened_highpass = mat2gray(sharpened_highpass);
+
+blurr=imgaussfilt(img_double,2);
+
+mask = img_double-blurr;
+
+sharpened_unsharp=img_double+mask*1.5;
+sharpened_unsharp=min(max(sharpened_unsharp,0),1);
+
+figure;
+
+subplot(2,2,1);
+imshow(img);
+title("Original Image");
+
+subplot(2,2,2);
+imshow(sharpened_laplace);
+title("Laplacian Sharpening");
+
+subplot(2,2,3);
+imshow(sharpened_highpass);
+title("Highpass Sharpening");
+
+subplot(2,2,4);
+imshow(sharpened_unsharp);
+title("UNsharp Sharpenig");
+

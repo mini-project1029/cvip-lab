@@ -1,0 +1,55 @@
+
+clc;
+clear;
+close all;
+
+img = imread('input.png');
+
+if size(img, 3) == 3
+    img = rgb2gray(img);
+end
+
+img_double = im2double(img);
+
+dft = fft2(img_double);
+dft_shift = fftshift(dft);
+
+magnitude_spectrum = 20 * log(1 + abs(dft_shift));
+
+[rows, cols] = size(img);
+
+crow = floor(rows/2) + 1;
+ccol = floor(cols/2) + 1;
+
+mask = zeros(rows, cols);
+
+r = 30; 
+
+mask(crow-r:crow+r, ccol-r:ccol+r) = 1;
+
+fshift = dft_shift .* mask;
+
+f_ishift = ifftshift(fshift);
+
+img_back = real(ifft2(f_ishift));
+
+highpass_img = 1 - mat2gray(img_back);
+
+figure;
+
+subplot(2,2,1);
+imshow(img);
+title('Original Image');
+
+subplot(2,2,2);
+imshow(magnitude_spectrum, []);
+title('Magnitude Spectrum');
+
+subplot(2,2,3);
+imshow(img_back, []);
+title('After Low-Pass Filter');
+
+subplot(2,2,4);
+imshow(highpass_img, []);
+title('High-Pass (Complement)');
+
